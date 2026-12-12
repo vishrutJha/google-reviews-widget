@@ -1,0 +1,30 @@
+{
+  "name": "google-reviews-carousel-widget",
+  "version": "1.0.0",
+  "description": "Zero-dependency Shadow DOM Web Component (<google-reviews-carousel>) for embedding customizable Google Business Profile reviews on any website.",
+  "type": "module",
+  "main": "./dist/reviews-widget.umd.js",
+  "module": "./dist/reviews-widget.es.js",
+  "exports": {
+    ".": {
+      "import": "./dist/reviews-widget.es.js",
+      "require": "./dist/reviews-widget.umd.js"
+    }
+  },
+  "scripts": {
+    "dev": "vite --open /editor/index.html",
+    "build": "vite build"
+  },
+  "keywords": [
+    "google-reviews",
+    "web-component",
+    "carousel",
+    "shadow-dom",
+    "widget",
+    "google-business-profile"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

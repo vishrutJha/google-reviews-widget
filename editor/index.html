@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Reviews Widget — Live Configurator</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      min-height: 100vh;
+    }
+    .sidebar {
+      background: #ffffff;
+      border-right: 1px solid #e2e8f0;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .sidebar h1 {
+      font-size: 1.15rem;
+      margin: 0 0 4px;
+    }
+    .sidebar p {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin: 0 0 8px;
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+    }
+    input, select, textarea {
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .main {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 18px;
+      border-radius: 12px;
+      position: relative;
+    }
+    .code-box pre {
+      margin: 0;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #0f766e;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <h1>Reviews Widget Studio</h1>
+        <p>Customize your Google Business Profile carousel and copy the embed snippet.</p>
+      </div>
+
+      <label>
+        Business Name
+        <input id="businessName" value="Riva Skin, Hair and Aesthetics clinic by Dr. Priyanka" />
+      </label>
+
+      <div class="row">
+        <label>
+          Overall Rating
+          <input id="rating" value="4.8" />
+        </label>
+        <label>
+          Total Reviews
+          <input id="totalReviews" value="552" />
+        </label>
+      </div>
+
+      <div class="row">
+        <label>
+          Minimum Stars
+          <select id="minStars">
+            <option value="5" selected>5 Stars Only</option>
+            <option value="4">4+ Stars</option>
+            <option value="1">All Reviews</option>
+          </select>
+        </label>
+        <label>
+          Layout
+          <select id="layoutMode">
+            <option value="carousel" selected>Carousel</option>
+            <option value="grid">Grid</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row">
+        <label>
+          Accent Color
+          <input id="accentColor" type="color" value="#0f766e" />
+        </label>
+        <label>
+          Autoplay (ms)
+          <input id="autoplay" type="number" value="5000" step="500" />
+        </label>
+      </div>
+
+      <label>
+        Write a Review URL
+        <input id="writeUrl" placeholder="https://search.google.com/local/writereview?placeid=..." />
+      </label>
+
+      <label>
+        Reviews JSON URL (Optional)
+        <input id="reviewsUrl" value="../examples/sample-reviews.json" />
+      </label>
+    </aside>
+
+    <main class="main">
+      <div id="previewMount"></div>
+
+      <div class="code-box">
+        <button class="copy-btn" id="copyBtn">Copy Embed Code</button>
+        <pre id="snippetOut"></pre>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import '../src/widget.js';
+
+    const inputs = {
+      businessName: document.getElementById('businessName'),
+      rating: document.getElementById('rating'),
+      totalReviews: document.getElementById('totalReviews'),
+      minStars: document.getElementById('minStars'),
+      layoutMode: document.getElementById('layoutMode'),
+      accentColor: document.getElementById('accentColor'),
+      autoplay: document.getElementById('autoplay'),
+      writeUrl: document.getElementById('writeUrl'),
+      reviewsUrl: document.getElementById('reviewsUrl')
+    };
+
+    const mount = document.getElementById('previewMount');
+    const snippetOut = document.getElementById('snippetOut');
+    const copyBtn = document.getElementById('copyBtn');
+
+    function update() {
+      const attrs = [
+        `business-name="${inputs.businessName.value}"`,
+        `rating="${inputs.rating.value}"`,
+        `total-reviews="${inputs.totalReviews.value}"`,
+        `min-stars="${inputs.minStars.value}"`,
+        `layout="${inputs.layoutMode.value}"`,
+        `autoplay="${inputs.autoplay.value}"`,
+        inputs.writeUrl.value ? `write-review-url="${inputs.writeUrl.value}"` : '',
+        `reviews-url="${inputs.reviewsUrl.value}"`,
+        `style="--grw-accent: ${inputs.accentColor.value};"`
+      ].filter(Boolean);
+
+      mount.innerHTML = `<google-reviews-carousel ${attrs.join(' ')}></google-reviews-carousel>`;
+
+      snippetOut.textContent = `<script type="module" src="https://cdn.jsdelivr.net/gh/YOUR_GITHUB_USER/google-reviews-widget/dist/reviews-widget.es.js"><\/script>
+
+<google-reviews-carousel
+  ${attrs.join('
+  ')}>
+</google-reviews-carousel>`;
+    }
+
+    Object.values(inputs).forEach((el) => el.addEventListener('input', update));
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(snippetOut.textContent);
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => (copyBtn.textContent = 'Copy Embed Code'), 1500);
+    });
+
+    update();
+  </script>
+</body>
+</html>

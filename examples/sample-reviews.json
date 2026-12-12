@@ -1,0 +1,47 @@
+{
+  "businessName": "Riva Skin, Hair and Aesthetics clinic by Dr. Priyanka",
+  "rating": 4.8,
+  "totalReviews": 552,
+  "reviews": [
+    {
+      "id": "rev-1",
+      "author": "Rafiq B",
+      "rating": 5,
+      "date": "Dec 2026",
+      "text": "Great experience from start to finish; the doctor was patient and the clinic staff was polite and helpful.",
+      "reviewUrl": "https://business.google.com/n/8302579788163096124/reviews/Ci9DQUlRQUNvZENodHljRjlvT2poME0yUmpUelkxYW1WSU1qUkpOMHBoZFc1eU1YYxAB"
+    },
+    {
+      "id": "rev-2",
+      "author": "Priyanka Sethi Malik",
+      "rating": 5,
+      "date": "Nov 2026",
+      "text": "The oxygen hydra facial is too good. Highly recommend the doctor and team.",
+      "reviewUrl": "https://business.google.com/n/8302579788163096124/reviews/Ci9DQUlRQUNvZENodHljRjlvT2xsTlQwUjZUMDFrZWxKdWQxSjZNbmhSVWxKc09HYxAB"
+    },
+    {
+      "id": "rev-3",
+      "author": "Ikram Khan",
+      "rating": 5,
+      "date": "Nov 2026",
+      "text": "Had my desired output achieved through the treatment suggested by Dr Priyanka. The Doctor treated with care and perfection.",
+      "reviewUrl": "https://business.google.com/n/8302579788163096124/reviews/Ci9DQUlRQUNvZENodHljRjlvT25Gc1VtNWxOQzFmVUd4Q2NsSlZUR3A1VGkwM1oxRRAB"
+    },
+    {
+      "id": "rev-4",
+      "author": "TRINKAL LADHE",
+      "rating": 5,
+      "date": "Oct 2026",
+      "text": "I had a wonderful experience with Dr. Priyanka. She is extremely kind, friendly, and patient. She listened to all my concerns very carefully and explained everything in a simple and clear way. I felt so comfortable talking to her, which made the whole experience very easy and reassuring.",
+      "reviewUrl": "https://business.google.com/n/8302579788163096124/reviews/Ci9DQUlRQUNvZENodHljRjlvT21GS2EzRTVSRjlDTkVoR09UVnFTVVV3TFhKZk9FRRAB"
+    },
+    {
+      "id": "rev-5",
+      "author": "Sadaf Almas",
+      "rating": 5,
+      "date": "Aug 2026",
+      "text": "Highly satisfied with the care provided at the clinic. Dr. Priyanka is fantastic, taking the time to listen and explain everything clearly. The clinic staff is equally wonderful, professional, and efficient. Thank you for such great service.",
+      "reviewUrl": "https://business.google.com/n/8302579788163096124/reviews/Ci9DQUlRQUNvZENodHljRjlvT25kd05IQk9TMlJzWW01Vk1GbFZSMEpIYlVGeVRVRRAB"
+    }
+  ]
+}
