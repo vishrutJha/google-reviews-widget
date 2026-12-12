@@ -2,6 +2,8 @@
 
 A zero-dependency, Shadow DOM Web Component to showcase your Google Business Profile reviews in a responsive carousel or grid on any website (WordPress, Webflow, Wix, React, Next.js, or plain HTML).
 
+![image](examples/screenshot.png)
+
 ## Features
 - **True CSS Isolation:** Uses Shadow DOM (`mode: 'open'`) so host website styles never break the widget and widget styles never leak onto your site.
 - **Responsive 3 / 2 / 1 Layout:** Automatically adapts across desktop, tablet, and mobile with touch-swipe, keyboard/button navigation, pagination dots, and hover-pausing autoplay.
